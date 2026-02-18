@@ -1,0 +1,44 @@
+import 'package:finance_ui/core/styling/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class PrimaryButtonWidget extends StatelessWidget {
+  final String? buttonText;
+  final Color? buttonColor;
+  final double? width;
+  final double? heigh;
+  final double? fontSize;
+  final double? borderRadius;
+  final Color? textColor;
+  PrimaryButtonWidget({
+    super.key,
+    this.buttonText,
+    this.buttonColor,
+    this.width,
+    this.heigh,
+    this.fontSize,
+    this.borderRadius,
+    this.textColor,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: buttonColor ?? AppColors.primaryColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(borderRadius ?? 8.r),
+        ),
+        fixedSize: Size(width ?? 331.w, heigh ?? 56.h),
+      ),
+      onPressed: () {},
+      child: Text(
+        buttonText ?? "",
+        style: TextStyle(
+          color: textColor ?? Colors.white,
+          fontSize: fontSize ?? 16.sp,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
