@@ -10,6 +10,8 @@ class PrimaryButtonWidget extends StatelessWidget {
   final double? fontSize;
   final double? borderRadius;
   final Color? textColor;
+  final VoidCallback? onPressed;
+
   PrimaryButtonWidget({
     super.key,
     this.buttonText,
@@ -19,6 +21,7 @@ class PrimaryButtonWidget extends StatelessWidget {
     this.fontSize,
     this.borderRadius,
     this.textColor,
+    this.onPressed,
   });
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,7 @@ class PrimaryButtonWidget extends StatelessWidget {
         ),
         fixedSize: Size(width ?? 331.w, heigh ?? 56.h),
       ),
-      onPressed: () {},
+      onPressed: onPressed,
       child: Text(
         buttonText ?? "",
         style: TextStyle(

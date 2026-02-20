@@ -28,5 +28,10 @@ class AppStyle {
     fontWeight: FontWeight.w500,
     color: AppColors.greyColor,
   );
-  
+     static TextStyle defaultBlack15BoldStyle = TextStyle(
+    fontFamily: AppFont.mainFontName,
+    fontSize: 15.sp,
+    fontWeight: FontWeight.bold,
+    color: AppColors.blackColor,
+  );
 }

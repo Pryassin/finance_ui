@@ -11,7 +11,8 @@ class primary_outline_button_widget extends StatelessWidget {
   final double? fontSize;
   final double? borderRadius;
   final Color? textColor;
-  primary_outline_button_widget({
+  final VoidCallback? onPressed;
+   primary_outline_button_widget({
     super.key,
     this.buttonText,
     this.buttonColor,
@@ -21,6 +22,7 @@ class primary_outline_button_widget extends StatelessWidget {
     this.fontSize,
     this.borderRadius,
     this.textColor,
+    this.onPressed,
   });
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class primary_outline_button_widget extends StatelessWidget {
         ),
         fixedSize: Size(width ?? 331.w, heigh ?? 56.h),
       ),
-      onPressed: () {},
+      onPressed: onPressed,
       child: Text(
         buttonText ?? "",
         style: TextStyle(
